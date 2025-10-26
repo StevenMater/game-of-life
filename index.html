@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conway's Game of Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Conway's Game of Life</h1>
+      <p class="subtitle">Cellular Automaton Simulator</p>
+    </header>
+
+    <div class="game-area">
+      <div class="canvas-container">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <div class="sidebar">
+        <!-- Statistics Panel -->
+        <div class="panel stats-panel">
+          <h2>Statistics</h2>
+          <div class="stat-row">
+            <span class="stat-label">Generation:</span>
+            <span class="stat-value" id="generation">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Population:</span>
+            <span class="stat-value" id="population">0</span>
+          </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="panel control-panel">
+          <h2>Controls</h2>
+          <div class="button-group">
+            <button id="play-pause" class="btn btn-primary">
+              ▶ Play
+            </button>
+            <button id="step" class="btn btn-secondary">
+              ⏭ Step
+            </button>
+          </div>
+          <div class="button-group">
+            <button id="random" class="btn btn-accent">
+              🎲 Random
+            </button>
+            <button id="clear" class="btn btn-danger">
+              🗑 Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Speed Control -->
+        <div class="panel speed-panel">
+          <h2>Speed</h2>
+          <div class="slider-container">
+            <input type="range" id="speed" min="50" max="1000" value="100" step="50">
+            <div class="slider-value" id="speed-value">10 gen/s</div>
+          </div>
+        </div>
+
+        <!-- Visual Settings -->
+        <div class="panel visual-panel">
+          <h2>Visual Settings</h2>
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="grid-toggle" checked>
+              <span>Show Grid</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="fade-toggle" checked>
+              <span>Fade Effect</span>
+            </label>
+          </div>
+          <div class="select-group">
+            <label for="color-scheme">Color Scheme:</label>
+            <select id="color-scheme" class="select"></select>
+          </div>
+        </div>
+
+        <!-- Pattern Library -->
+        <div class="panel pattern-panel">
+          <h2>Pattern Library</h2>
+          <div class="select-group">
+            <label for="pattern-select">Place Pattern:</label>
+            <select id="pattern-select" class="select">
+              <option value="">Select a pattern...</option>
+            </select>
+          </div>
+          <div class="pattern-info">
+            <p class="info-text">Select a pattern to place it at the center</p>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="panel shortcuts-panel">
+          <h2>Shortcuts</h2>
+          <ul class="shortcuts-list">
+            <li><kbd>Space</kbd> Play/Pause</li>
+            <li><kbd>S</kbd> Step forward</li>
+            <li><kbd>R</kbd> Random fill</li>
+            <li><kbd>C</kbd> Clear grid</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Click and drag on the grid to draw cells • Built with TypeScript</p>
+    </footer>
+  </div>
+
+  <script type="module" src="dist/index.js"></script>
+</body>
+</html>
